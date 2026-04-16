@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Kita & Co. — Vintage Café</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=IM+Fell+English:ital@0;1&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5ede0;
+    --parchment: #ede0cb;
+    --warm-brown: #6b3a2a;
+    --dark-brown: #3b1f14;
+    --gold: #c9963a;
+    --gold-light: #e8c278;
+    --rust: #a04020;
+    --sage: #7a8c6e;
+    --ink: #2a1a0e;
+    --Kita: #704214;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--dark-brown);
+    overflow: hidden;
+  }
+
+  .hero-texture {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(201,150,58,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(160,64,32,0.2) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%232a1a0e'/%3E%3Ccircle cx='1' cy='1' r='0.6' fill='%23ffffff08'/%3E%3C/svg%3E");
+    opacity: 0.9;
+  }
+
+  .hero-border {
+    position: absolute; inset: 20px;
+    border: 1px solid rgba(201,150,58,0.4);
+    pointer-events: none;
+  }
+  .hero-border::before {
+    content: '';
+    position: absolute; inset: 6px;
+    border: 1px solid rgba(201,150,58,0.2);
+  }
+
+  /* Corner ornaments */
+  .corner { position: absolute; width: 40px; height: 40px; }
+  .corner svg { width: 100%; height: 100%; }
+  .corner-tl { top: 28px; left: 28px; }
+  .corner-tr { top: 28px; right: 28px; transform: scaleX(-1); }
+  .corner-bl { bottom: 28px; left: 28px; transform: scaleY(-1); }
+  .corner-br { bottom: 28px; right: 28px; transform: scale(-1); }
+
+  .hero-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.45em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.9;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+    position: relative;
+  }
+
+  .hero-title span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+    font-size: 0.6em;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-divider {
+    margin: 2rem auto;
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+    position: relative;
+  }
+  .hero-divider::before {
+    content: '✦';
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%,-50%);
+    color: var(--gold);
+    font-size: 0.8rem;
+    background: var(--dark-brown);
+    padding: 0 8px;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: rgba(245,237,224,0.7);
+    font-style: italic;
+    max-width: 500px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(201,150,58,0.6);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    opacity: 0; animation: fadeUp 1s 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ===== SECTION BASE ===== */
+  section {
+    padding: 80px 5vw;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--dark-brown);
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title em { color: var(--rust); font-style: italic; }
+
+  .ornament-line {
+    display: flex; align-items: center; gap: 12px;
+    margin: 1rem 0 2.5rem;
+  }
+  .ornament-line::before, .ornament-line::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+  .ornament-line::before { background: linear-gradient(to left, var(--gold), transparent); }
+  .ornament-center { color: var(--gold); font-size: 1rem; }
+
+  /* ===== CONCEPT SECTION ===== */
+  .concept-section {
+    background: var(--dark-brown);
+    padding: 80px 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 2 L58 30 L30 58 L2 30 Z' fill='none' stroke='%23c9963a' stroke-width='0.3' opacity='0.15'/%3E%3C/svg%3E");
+  }
+  .concept-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .concept-card {
+    background: rgba(201,150,58,0.08);
+    border: 1px solid rgba(201,150,58,0.25);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: transform 0.3s, background 0.3s;
+  }
+  .concept-card:hover {
+    transform: translateY(-4px);
+    background: rgba(201,150,58,0.15);
+  }
+  .concept-card::before {
+    content: '';
+    position: absolute; top: 8px; left: 8px; right: -8px; bottom: -8px;
+    border: 1px solid rgba(201,150,58,0.1);
+    z-index: -1;
+    transition: transform 0.3s;
+  }
+  .card-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 0.8rem;
+  }
+  .card-text { color: rgba(245,237,224,0.7); line-height: 1.8; font-size: 1rem; }
+
+  /* ===== NAME IDEAS ===== */
+  .names-section { background: var(--parchment); padding: 80px 5vw; }
+  .names-inner { max-width: 1200px; margin: 0 auto; }
+
+  .names-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .name-card {
+    background: var(--cream);
+    border: 1px solid rgba(107,58,42,0.2);
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .name-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .name-card:hover { background: var(--dark-brown); }
+  .name-card:hover .name-text, .name-card:hover .name-sub { color: var(--cream); }
+  .name-card:hover::after { transform: scaleX(1); }
+
+  .name-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--dark-brown);
+    margin-bottom: 0.4rem;
+    transition: color 0.3s;
+  }
+  .name-sub {
+    font-size: 0.75rem;
+    color: var(--Kita);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    transition: color 0.3s;
+  }
+
+  /* ===== MENU ===== */
+  .menu-section { padding: 80px 5vw; }
+  .menu-inner { max-width: 1200px; margin: 0 auto; }
+
+  .menu-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(107,58,42,0.2);
+    padding-bottom: 1rem;
+  }
+
+  .tab-btn {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(107,58,42,0.3);
+    background: transparent;
+    color: var(--Kita);
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--dark-brown);
+    color: var(--gold-light);
+    border-color: var(--dark-brown);
+  }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; animation: fadeIn 0.4s; }
+
+  .menu-category-title {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.8rem;
+    color: var(--rust);
+    font-style: italic;
+    margin-bottom: 0.3rem;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 0;
+    margin-bottom: 3rem;
+  }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.2rem 0;
+    border-bottom: 1px dashed rgba(107,58,42,0.2);
+    gap: 1rem;
+  }
+  .menu-item-left { flex: 1; }
+  .menu-item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark-brown);
+    margin-bottom: 0.2rem;
+  }
+  .menu-item-desc {
+    font-size: 0.85rem;
+    color: var(--Kita);
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .menu-item-badge {
+    font-size: 0.6rem;
+    font-family: 'Josefin Sans', sans-serif;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border-radius: 0;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge-new { background: var(--rust); color: white; }
+  .badge-best { background: var(--gold); color: var(--dark-brown); }
+  .badge-spicy { background: #c0392b; color: white; }
+
+  .menu-price {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--gold);
+    white-space: nowrap;
+    font-size: 1rem;
+  }
+
+  /* ===== DESSERT SHOWCASE ===== */
+  .dessert-section {
+    background: var(--dark-brown);
+    padding: 80px 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+  .dessert-section::before {
+    content: 'DESSERT';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 18vw;
+    font-weight: 900;
+    color: rgba(201,150,58,0.05);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .dessert-inner { max-width: 1200px; margin: 0 auto; position: relative; }
+
+  .dessert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .dessert-card {
+    background: rgba(245,237,224,0.05);
+    border: 1px solid rgba(201,150,58,0.2);
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .dessert-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  }
+  .dessert-emoji {
+    font-size: 3.5rem;
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+    background: rgba(201,150,58,0.08);
+  }
+  .dessert-info { padding: 1.5rem; }
+  .dessert-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+  .dessert-desc {
+    font-size: 0.85rem;
+    color: rgba(245,237,224,0.6);
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 0.8rem;
+  }
+  .dessert-price {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .dessert-tag {
+    display: inline-block;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    background: rgba(201,150,58,0.2);
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ===== DRINKS ===== */
+  .drinks-section { padding: 80px 5vw; }
+  .drinks-inner { max-width: 1200px; margin: 0 auto; }
+
+  .drink-category {
+    margin-bottom: 3rem;
+  }
+  .drink-cat-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--rust);
+    font-style: italic;
+    border-bottom: 1px solid rgba(107,58,42,0.2);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .drink-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.5rem;
+  }
+  .drink-item {
+    display: flex; justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px dotted rgba(107,58,42,0.15);
+    gap: 1rem;
+  }
+  .drink-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--dark-brown);
+  }
+  .drink-temp {
+    font-size: 0.7rem;
+    color: var(--Kita);
+    font-style: italic;
+    margin-left: 4px;
+  }
+  .drink-price {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  /* ===== BUSINESS PLAN ===== */
+  .business-section {
+    background: var(--parchment);
+    padding: 80px 5vw;
+  }
+  .business-inner { max-width: 1200px; margin: 0 auto; }
+
+  .business-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+
+  .biz-card {
+    background: var(--cream);
+    border-left: 4px solid var(--gold);
+    padding: 2rem;
+  }
+  .biz-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--dark-brown);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .biz-title span { font-size: 1.4rem; }
+  .biz-list { list-style: none; }
+  .biz-list li {
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed rgba(107,58,42,0.15);
+    font-size: 0.95rem;
+    color: var(--Kita);
+    display: flex; justify-content: space-between;
+  }
+  .biz-list li strong { color: var(--dark-brown); }
+
+  .modal-est {
+    background: var(--dark-brown);
+    color: var(--cream);
+    padding: 2.5rem;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .modal-est::before {
+    content: 'Rp';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    font-weight: 900;
+    color: rgba(201,150,58,0.05);
+    right: -1rem; top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 1.5rem;
+  }
+  .modal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  .modal-item { border-left: 2px solid rgba(201,150,58,0.3); padding-left: 1rem; }
+  .modal-item-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: rgba(245,237,224,0.5);
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .modal-item-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    padding: 60px 5vw 30px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: rgba(245,237,224,0.4);
+    font-style: italic;
+    margin-bottom: 2rem;
+  }
+  .footer-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,150,58,0.4), transparent);
+    margin-bottom: 1.5rem;
+  }
+  .footer-copy {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: rgba(245,237,224,0.3);
+    text-transform: uppercase;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Cafe Illustration */
+  .cafe-illustration {
+    width: 100%; max-width: 700px; margin: 0 auto 3rem;
+    display: block;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark-brown); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-border"></div>
+  <div class="corner corner-tl">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 38 L2 2 L38 2" stroke="#c9963a" stroke-width="1.5"/>
+      <path d="M2 20 L10 20 M20 2 L20 10" stroke="#c9963a" stroke-width="0.8" opacity="0.5"/>
+      <circle cx="2" cy="2" r="2" fill="#c9963a"/>
+    </svg>
+  </div>
+  <div class="corner corner-tr">
+    <svg viewBox="0 0 40 40" fill="none">
+      <path d="M2 38 L2 2 L38 2" stroke="#c9963a" stroke-width="1.5"/>
+      <circle cx="2" cy="2" r="2" fill="#c9963a"/>
+    </svg>
+  </div>
+  <div class="corner corner-bl">
+    <svg viewBox="0 0 40 40" fill="none">
+      <path d="M2 38 L2 2 L38 2" stroke="#c9963a" stroke-width="1.5"/>
+      <circle cx="2" cy="2" r="2" fill="#c9963a"/>
+    </svg>
+  </div>
+  <div class="corner corner-br">
+    <svg viewBox="0 0 40 40" fill="none">
+      <path d="M2 38 L2 2 L38 2" stroke="#c9963a" stroke-width="1.5"/>
+      <circle cx="2" cy="2" r="2" fill="#c9963a"/>
+    </svg>
+  </div>
+
+  <!-- Decorative cafe SVG illustration -->
+  <svg class="cafe-illustration" viewBox="0 0 700 220" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:600px;opacity:0;animation:fadeUp 1s 0.2s forwards;">
+    <!-- Building -->
+    <rect x="120" y="80" width="460" height="130" fill="#3b1f14"/>
+    <rect x="120" y="60" width="460" height="24" fill="#6b3a2a"/>
+    <!-- Awning -->
+    <path d="M110 60 L590 60 L570 90 L130 90 Z" fill="#a04020"/>
+    <line x1="130" y1="60" x2="150" y2="90" stroke="#8a3518" stroke-width="1"/>
+    <line x1="195" y1="60" x2="215" y2="90" stroke="#8a3518" stroke-width="1"/>
+    <line x1="260" y1="60" x2="280" y2="90" stroke="#8a3518" stroke-width="1"/>
+    <line x1="325" y1="60" x2="345" y2="90" stroke="#8a3518" stroke-width="1"/>
+    <line x1="390" y1="60" x2="410" y2="90" stroke="#8a3518" stroke-width="1"/>
+    <line x1="455" y1="60" x2="475" y2="90" stroke="#8a3518" stroke-width="1"/>
+    <line x1="520" y1="60" x2="540" y2="90" stroke="#8a3518" stroke-width="1"/>
+    <!-- Windows -->
+    <rect x="150" y="100" width="100" height="70" fill="#c9963a" opacity="0.3"/>
+    <rect x="150" y="100" width="100" height="70" fill="none" stroke="#c9963a" stroke-width="1.5"/>
+    <line x1="200" y1="100" x2="200" y2="170" stroke="#c9963a" stroke-width="0.8"/>
+    <line x1="150" y1="135" x2="250" y2="135" stroke="#c9963a" stroke-width="0.8"/>
+    <rect x="450" y="100" width="100" height="70" fill="#c9963a" opacity="0.3"/>
+    <rect x="450" y="100" width="100" height="70" fill="none" stroke="#c9963a" stroke-width="1.5"/>
+    <line x1="500" y1="100" x2="500" y2="170" stroke="#c9963a" stroke-width="0.8"/>
+    <line x1="450" y1="135" x2="550" y2="135" stroke="#c9963a" stroke-width="0.8"/>
+    <!-- Door -->
+    <rect x="300" y="115" width="100" height="95" rx="50" fill="#2a1a0e"/>
+    <rect x="300" y="115" width="100" height="95" rx="50" fill="none" stroke="#c9963a" stroke-width="1.5"/>
+    <rect x="315" y="130" width="70" height="60" rx="35" fill="none" stroke="#c9963a" stroke-width="0.8" opacity="0.5"/>
+    <circle cx="308" cy="165" r="3" fill="#c9963a"/>
+    <!-- Sign -->
+    <rect x="260" y="30" width="180" height="28" fill="#2a1a0e" stroke="#c9963a" stroke-width="1"/>
+    <text x="350" y="50" font-family="serif" font-size="14" fill="#c9963a" text-anchor="middle" font-style="italic">Kita &amp; Co.</text>
+    <!-- Lanterns -->
+    <ellipse cx="200" cy="18" rx="12" ry="16" fill="#c9963a" opacity="0.8"/>
+    <line x1="200" y1="2" x2="200" y2="8" stroke="#c9963a" stroke-width="1.5"/>
+    <ellipse cx="500" cy="18" rx="12" ry="16" fill="#c9963a" opacity="0.8"/>
+    <line x1="500" y1="2" x2="500" y2="8" stroke="#c9963a" stroke-width="1.5"/>
+    <!-- Chairs outside -->
+    <rect x="60" y="160" width="30" height="5" fill="#6b3a2a"/>
+    <rect x="65" y="165" width="5" height="25" fill="#6b3a2a"/>
+    <rect x="80" y="165" width="5" height="25" fill="#6b3a2a"/>
+    <rect x="60" y="150" width="30" height="12" rx="2" fill="#a04020"/>
+    <rect x="610" y="160" width="30" height="5" fill="#6b3a2a"/>
+    <rect x="615" y="165" width="5" height="25" fill="#6b3a2a"/>
+    <rect x="630" y="165" width="5" height="25" fill="#6b3a2a"/>
+    <rect x="610" y="150" width="30" height="12" rx="2" fill="#a04020"/>
+  </svg>
+
+  <div class="hero-label">Est. 2026 · Handcrafted with Love</div>
+  <h1 class="hero-title">
+    Kita
+    <span>& Co.</span>
+  </h1>
+  <div class="hero-divider"></div>
+  <p class="hero-tagline">Tempat di mana kenangan terasa hangat, dan setiap tegukan membawa cerita.</p>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</div>
+
+<!-- CONCEPT -->
+<div class="concept-section">
+  <div class="concept-inner">
+    <div class="section-label" style="color:var(--gold)">Konsep & Filosofi</div>
+    <h2 class="section-title" style="color:var(--cream)">Tentang <em>Cafe Kita</em></h2>
+    <div class="ornament-line">
+      <div class="ornament-center">✦</div>
+    </div>
+    <div class="concept-grid">
+      <div class="concept-card reveal">
+        <div class="card-icon">🏛️</div>
+        <div class="card-title">Desain Vintage</div>
+        <div class="card-text">Dinding bata ekspos, lantai herringbone, lampu Edison gantung, dan furnitur kayu jati antik. Suasana seperti berada di era 1920–1960an yang hangat dan penuh karakter.</div>
+      </div>
+      <div class="concept-card reveal">
+        <div class="card-icon">🎵</div>
+        <div class="card-title">Atmosfer Musik</div>
+        <div class="card-text">Alunan jazz, bossa nova, dan lagu klasik Indonesia mengalun lembut. Sesekali ada live acoustic performance di sore hari akhir pekan.</div>
+      </div>
+      <div class="concept-card reveal">
+        <div class="card-icon">🌿</div>
+        <div class="card-title">Ramah Lingkungan</div>
+        <div class="card-text">Packaging dari kraft paper, sedotan bambu dan kertas, dan program loyalty cup. Semua bahan baku dari supplier lokal dan pasar tradisional.</div>
+      </div>
+      <div class="concept-card reveal">
+        <div class="card-icon">📸</div>
+        <div class="card-title">Instagram Spots</div>
+        <div class="card-text">Sudut foto curated: neon sign vintage, dinding floral mural, meja kayu dengan bunga kering, dan corner buku antik yang siap jadi konten.</div>
+      </div>
+      <div class="concept-card reveal">
+        <div class="card-icon">🍽️</div>
+        <div class="card-title">Menu Fusion</div>
+        <div class="card-text">Perpaduan cita rasa Nusantara yang kaya rempah dengan hidangan Western dan dessert modern yang estetik. Satu menu, dua dunia.</div>
+      </div>
+      <div class="concept-card reveal">
+        <div class="card-icon">💑</div>
+        <div class="card-title">Dibangun dengan Cinta</div>
+        <div class="card-text">Cafe ini lahir dari mimpi dua orang yang percaya bahwa tempat makan terbaik adalah yang dibuat dengan hati, untuk orang-orang yang dicintai.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENU SECTION -->
+<div class="menu-section">
+  <div class="menu-inner">
+    <div class="section-label">Daftar Menu</div>
+    <h2 class="section-title">Menu <em>Lengkap</em></h2>
+    <div class="ornament-line"><div class="ornament-center">✦</div></div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="showTab('nusantara', this)">🌾 Nusantara</button>
+      <button class="tab-btn" onclick="showTab('western', this)">🍝 Western</button>
+      <button class="tab-btn" onclick="showTab('snack', this)">🥨 Snack & Ringan</button>
+      <button class="tab-btn" onclick="showTab('rice', this)">🍱 Rice Bowl</button>
+      <button class="tab-btn" onclick="showTab('salad', this)">🥗 Salad & Soup</button>
+    </div>
+
+    <!-- Nusantara -->
+    <div id="nusantara" class="menu-panel active">
+      <div class="menu-category-title">Hidangan Nusantara</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Nasi Goreng Kampung <span class="menu-item-badge badge-best">BEST</span></div><div class="menu-item-desc">Telur mata sapi, kerupuk udang, acar timun wortel</div></div><div class="menu-price">Rp 35.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Mie Goreng Jawa <span class="menu-item-badge badge-best">BEST</span></div><div class="menu-item-desc">Bumbu kecap manis, telur, sawi, bakso mini</div></div><div class="menu-price">Rp 33.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Soto Ayam Kampung</div><div class="menu-item-desc">Kuah bening segar, suwir ayam, tauge, bawang goreng</div></div><div class="menu-price">Rp 32.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Rawon Daging <span class="menu-item-badge badge-spicy">🌶️</span></div><div class="menu-item-desc">Kuah kluwak hitam pekat, daging sapi empuk, tauge pendek</div></div><div class="menu-price">Rp 45.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Rendang Sapi</div><div class="menu-item-desc">Slow cook 4 jam, rempah Minang autentik, nasi putih</div></div><div class="menu-price">Rp 55.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Gado-gado Betawi</div><div class="menu-item-desc">Sayuran segar rebus, bumbu kacang homemade, lontong</div></div><div class="menu-price">Rp 28.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ayam Bakar Madu <span class="menu-item-badge badge-best">BEST</span></div><div class="menu-item-desc">Marinasi 12 jam, sambal matah, lalapan segar</div></div><div class="menu-price">Rp 48.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Nasi Uduk Komplit</div><div class="menu-item-desc">Nasi gurih santan, ayam goreng, tempe orek, sambal ijo</div></div><div class="menu-price">Rp 38.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pecel Sayur Spesial</div><div class="menu-item-desc">5 macam sayuran, bumbu kacang pedas manis, rempeyek</div></div><div class="menu-price">Rp 25.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Opor Ayam Kuning <span class="menu-item-badge badge-new">NEW</span></div><div class="menu-item-desc">Santan kental, rempah lengkuas jahe, ketupat / nasi</div></div><div class="menu-price">Rp 42.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Sop Buntut Goreng</div><div class="menu-item-desc">Kuah bening rempah, buntut digoreng crispy, emping</div></div><div class="menu-price">Rp 65.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Nasi Bakar Bandeng <span class="menu-item-badge badge-new">NEW</span></div><div class="menu-item-desc">Bandeng presto bakar, dibungkus daun pisang, sambal</div></div><div class="menu-price">Rp 40.000</div></div>
+      </div>
+    </div>
+
+    <!-- Western -->
+    <div id="western" class="menu-panel">
+      <div class="menu-category-title">Western & Pasta</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spaghetti Aglio e Olio <span class="menu-item-badge badge-best">BEST</span></div><div class="menu-item-desc">Bawang putih, olive oil, cabai kering, peterseli segar</div></div><div class="menu-price">Rp 42.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spaghetti Bolognese</div><div class="menu-item-desc">Daging cincang slow-cook 3 jam, saus tomat homemade</div></div><div class="menu-price">Rp 48.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Fettuccine Carbonara</div><div class="menu-item-desc">Saus krim, bacon crispy, parmesan, kuning telur</div></div><div class="menu-price">Rp 52.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Penne Mushroom Cream <span class="menu-item-badge badge-new">NEW</span></div><div class="menu-item-desc">Jamur cremini, saus butter krim, thyme, parmesan</div></div><div class="menu-price">Rp 45.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Lasagna Daging</div><div class="menu-item-desc">Layer daging, béchamel, mozzarella, saus marinara</div></div><div class="menu-price">Rp 58.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Chicken Schnitzel</div><div class="menu-item-desc">Ayam goreng tepung renyah, kentang wedges, saus tartar</div></div><div class="menu-price">Rp 55.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Beef Burger Klasik <span class="menu-item-badge badge-best">BEST</span></div><div class="menu-item-desc">Double beef patty, cheddar leleh, saus BBQ house, coleslaw</div></div><div class="menu-price">Rp 62.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Fish & Chips</div><div class="menu-item-desc">Dori goreng tepung crispy, kentang goreng, saus tartar</div></div><div class="menu-price">Rp 50.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Grilled Chicken Steak</div><div class="menu-item-desc">Pilihan saus: lada hitam / mushroom / BBQ, mixed veg</div></div><div class="menu-price">Rp 58.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Beef Steak Tenderloin <span class="menu-item-badge badge-new">NEW</span></div><div class="menu-item-desc">160gr, medium rare default, saus au poivre, kentang</div></div><div class="menu-price">Rp 95.000</div></div>
+      </div>
+    </div>
+
+    <!-- Snack -->
+    <div id="snack" class="menu-panel">
+      <div class="menu-category-title">Snack & Menu Ringan</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Roti Bakar Vintage <span class="menu-item-badge badge-best">BEST</span></div><div class="menu-item-desc">Pilihan: selai cokelat kacang / stroberi / butter madu</div></div><div class="menu-price">Rp 20.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pisang Goreng Keju</div><div class="menu-item-desc">Pisang kepok, keju cheddar leleh, cokelat drizzle</div></div><div class="menu-price">Rp 22.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cireng Isi Spesial</div><div class="menu-item-desc">Isi ayam pedas / keju / rujak, saus kacang</div></div><div class="menu-price">Rp 18.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Risoles Mayo <span class="menu-item-badge badge-best">BEST</span></div><div class="menu-item-desc">Isi ragout ayam wortel, mayo, saus pedas</div></div><div class="menu-price">Rp 18.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Dimsum Kukus (4 pcs)</div><div class="menu-item-desc">Hakau, siomay, cheung fun, saus XO</div></div><div class="menu-price">Rp 28.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Kentang Rosemary</div><div class="menu-item-desc">Wedges renyah, butter herb, saus cheese dip</div></div><div class="menu-price">Rp 25.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Bruschetta Tomat</div><div class="menu-item-desc">Roti sourdough bakar, tomat cherry, basil, olive oil</div></div><div class="menu-price">Rp 28.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Spring Roll Sayur</div><div class="menu-item-desc">Renyah di luar, isi wortel kol bihun, saus asam manis</div></div><div class="menu-price">Rp 22.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Baked Mac & Cheese <span class="menu-item-badge badge-new">NEW</span></div><div class="menu-item-desc">Dipanggang oven, keju cheddar mozarella, topping breadcrumb</div></div><div class="menu-price">Rp 35.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Nachos dengan Dip</div><div class="menu-item-desc">Tortilla chips, guacamole, salsa, sour cream, jalapeño</div></div><div class="menu-price">Rp 32.000</div></div>
+      </div>
+    </div>
+
+    <!-- Rice Bowl -->
+    <div id="rice" class="menu-panel">
+      <div class="menu-category-title">Rice Bowl & Bowl Menu</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Katsu Don <span class="menu-item-badge badge-best">BEST</span></div><div class="menu-item-desc">Ayam crispy katsu, saus dashi telur, nasi jepang, daun bawang</div></div><div class="menu-price">Rp 45.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Teriyaki Chicken Bowl</div><div class="menu-item-desc">Ayam saus teriyaki manis, edamame, salad jepang</div></div><div class="menu-price">Rp 45.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Nasi Goreng Kimchi <span class="menu-item-badge badge-new">NEW</span></div><div class="menu-item-desc">Fusion kimchi, telur ceplok, nori, wijen, ayam suwir</div></div><div class="menu-price">Rp 40.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Salmon Rice Bowl</div><div class="menu-item-desc">Salmon sashimi grade, saus ponzu, nasi sushi, acar</div></div><div class="menu-price">Rp 68.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ayam Geprek Bowl <span class="menu-item-badge badge-spicy">🌶️</span></div><div class="menu-item-desc">Ayam geprek crispy, sambal bawang, nasi hangat, timun</div></div><div class="menu-price">Rp 35.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Beef Yakiniku Bowl</div><div class="menu-item-desc">Irisan sapi tipis yakiniku, jamur, bawang bombay, nasi</div></div><div class="menu-price">Rp 58.000</div></div>
+      </div>
+    </div>
+
+    <!-- Salad -->
+    <div id="salad" class="menu-panel">
+      <div class="menu-category-title">Salad & Sup</div>
+      <div class="menu-grid">
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Caesar Salad</div><div class="menu-item-desc">Romaine, crouton, parmesan, dressing caesar homemade</div></div><div class="menu-price">Rp 35.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Greek Salad</div><div class="menu-item-desc">Tomat cherry, timun, zaitun, feta cheese, dressing lemon</div></div><div class="menu-price">Rp 38.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Sup Krim Jamur</div><div class="menu-item-desc">Krim kental, jamur campuran, thyme, roti sourdough</div></div><div class="menu-price">Rp 32.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tom Yum Seafood <span class="menu-item-badge badge-spicy">🌶️</span></div><div class="menu-item-desc">Udang cumi, serai, daun jeruk, cabai, tomat</div></div><div class="menu-price">Rp 45.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pumpkin Soup</div><div class="menu-item-desc">Labu kuning, krim, nutmeg, crouton herbed</div></div><div class="menu-price">Rp 30.000</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Quinoa Salad Bowl <span class="menu-item-badge badge-new">NEW</span></div><div class="menu-item-desc">Quinoa, alpukat, kale, tomat, biji chia, dressing tahini</div></div><div class="menu-price">Rp 42.000</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DESSERT MODERN SHOWCASE -->
+<div class="dessert-section">
+  <div class="dessert-inner">
+    <div class="section-label" style="color:var(--gold-light)">Sweet Endings</div>
+    <h2 class="section-title" style="color:var(--cream)">Dessert <em>Modern & Tradisional</em></h2>
+    <div class="ornament-line"><div class="ornament-center" style="color:var(--gold)">✦</div></div>
+
+    <div class="dessert-grid">
+      <!-- Modern -->
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🫁</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Modern Dessert</div>
+          <div class="dessert-name">Lava Cake Cokelat</div>
+          <div class="dessert-desc">Cokelat belgia 70%, meleleh di dalam, disajikan hangat dengan vanilla ice cream & raspberry coulis</div>
+          <div class="dessert-price">Rp 42.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🥐</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Trending</div>
+          <div class="dessert-name">Croffle Tiramisu</div>
+          <div class="dessert-desc">Croissant diwaffle, krim mascarpone tiramisu, espresso drizzle, cocoa powder</div>
+          <div class="dessert-price">Rp 38.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🧁</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Modern Dessert</div>
+          <div class="dessert-name">Burnt Cheesecake</div>
+          <div class="dessert-desc">Basque style, creamy dalam, karamel terbakar luar, blueberry compote segar</div>
+          <div class="dessert-price">Rp 45.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🍮</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Modern Dessert</div>
+          <div class="dessert-name">Crème Brûlée</div>
+          <div class="dessert-desc">Custard vanilla premium, gula karamel di-torch, buah segar</div>
+          <div class="dessert-price">Rp 40.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">☕</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Best Seller</div>
+          <div class="dessert-name">Affogato</div>
+          <div class="dessert-desc">Double shot espresso panas dituang di atas vanilla ice cream, topping almond crispy</div>
+          <div class="dessert-price">Rp 35.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🍰</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Klasik</div>
+          <div class="dessert-name">Tiramisu Classic</div>
+          <div class="dessert-desc">Lady finger espresso, mascarpone krim, cocoa powder, receipe Italia autentik</div>
+          <div class="dessert-price">Rp 38.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🧇</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">New</div>
+          <div class="dessert-name">Mochi Waffle</div>
+          <div class="dessert-desc">Waffle kenyal ala mochi, matcha / cokelat / original, ice cream & mochi topping</div>
+          <div class="dessert-price">Rp 35.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🍨</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Modern Tradisional</div>
+          <div class="dessert-name">Es Dawet Latte</div>
+          <div class="dessert-desc">Dawet pandan, espresso shot, coconut milk foam, gula aren drip — fusion hits!</div>
+          <div class="dessert-price">Rp 28.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🫙</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Instagramable</div>
+          <div class="dessert-name">Dessert Jar</div>
+          <div class="dessert-desc">Layer cheesecake, oreo, krim, buah. Tersedia 5 varian rasa unik</div>
+          <div class="dessert-price">Rp 32.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🍡</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Tradisional</div>
+          <div class="dessert-name">Klepon Cake Modern</div>
+          <div class="dessert-desc">Sponge cake pandan, filling gula aren cair, kelapa parut, tampilan elegan</div>
+          <div class="dessert-price">Rp 30.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🍦</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Tradisional</div>
+          <div class="dessert-name">Bubur Sumsum</div>
+          <div class="dessert-desc">Sumsum putih santan, kuah kinca gula merah, mutiara sago</div>
+          <div class="dessert-price">Rp 22.000</div>
+        </div>
+      </div>
+      <div class="dessert-card reveal">
+        <div class="dessert-emoji">🫐</div>
+        <div class="dessert-info">
+          <div class="dessert-tag">Modern Dessert</div>
+          <div class="dessert-name">Panna Cotta</div>
+          <div class="dessert-desc">Vanilla bean panna cotta lembut, mixed berry coulis, edible flower</div>
+          <div class="dessert-price">Rp 36.000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DRINKS SECTION -->
+<div class="drinks-section">
+  <div class="drinks-inner">
+    <div class="section-label">Menu Minuman</div>
+    <h2 class="section-title">Drinks <em>& Beverages</em></h2>
+    <div class="ornament-line"><div class="ornament-center">✦</div></div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 0 3rem;">
+      <div>
+        <div class="drink-category reveal">
+          <div class="drink-cat-title">☕ Kopi Signature</div>
+          <div class="drink-grid">
+            <div class="drink-item"><span class="drink-name">Kopi Susu Gula Aren <span class="menu-item-badge badge-best">BEST</span></span><span class="drink-price">Rp 28.000</span></div>
+            <div class="drink-item"><span class="drink-name">Vietnam Drip Coffee</span><span class="drink-price">Rp 25.000</span></div>
+            <div class="drink-item"><span class="drink-name">Cappuccino</span><span class="drink-price">Rp 30.000</span></div>
+            <div class="drink-item"><span class="drink-name">Caramel Latte</span><span class="drink-price">Rp 32.000</span></div>
+            <div class="drink-item"><span class="drink-name">Hazelnut Flat White</span><span class="drink-price">Rp 34.000</span></div>
+            <div class="drink-item"><span class="drink-name">Espresso / Americano</span><span class="drink-price">Rp 22.000</span></div>
+            <div class="drink-item"><span class="drink-name">Kopi Tubruk / Hitam</span><span class="drink-price">Rp 15.000</span></div>
+          </div>
+        </div>
+        <div class="drink-category reveal">
+          <div class="drink-cat-title">🍵 Non-Kopi</div>
+          <div class="drink-grid">
+            <div class="drink-item"><span class="drink-name">Matcha Latte</span><span class="drink-price">Rp 30.000</span></div>
+            <div class="drink-item"><span class="drink-name">Taro Latte</span><span class="drink-price">Rp 30.000</span></div>
+            <div class="drink-item"><span class="drink-name">Brown Sugar Milk Tea</span><span class="drink-price">Rp 28.000</span></div>
+            <div class="drink-item"><span class="drink-name">Cokelat Belgia Panas</span><span class="drink-price">Rp 28.000</span></div>
+            <div class="drink-item"><span class="drink-name">Teh Rosella Bunga</span><span class="drink-price">Rp 22.000</span></div>
+            <div class="drink-item"><span class="drink-name">Chamomile Honey Tea</span><span class="drink-price">Rp 25.000</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="drink-category reveal">
+          <div class="drink-cat-title">🥤 Minuman Segar</div>
+          <div class="drink-grid">
+            <div class="drink-item"><span class="drink-name">Blue Ocean Soda <span class="menu-item-badge badge-best">BEST</span></span><span class="drink-price">Rp 28.000</span></div>
+            <div class="drink-item"><span class="drink-name">Mango Passion Fruit</span><span class="drink-price">Rp 28.000</span></div>
+            <div class="drink-item"><span class="drink-name">Lemonade Mint Soda</span><span class="drink-price">Rp 25.000</span></div>
+            <div class="drink-item"><span class="drink-name">Strawberry Squash</span><span class="drink-price">Rp 25.000</span></div>
+            <div class="drink-item"><span class="drink-name">Avocado Chocolate Shake</span><span class="drink-price">Rp 32.000</span></div>
+            <div class="drink-item"><span class="drink-name">Es Kelapa Jeruk</span><span class="drink-price">Rp 22.000</span></div>
+            <div class="drink-item"><span class="drink-name">Fresh Watermelon Juice</span><span class="drink-price">Rp 22.000</span></div>
+          </div>
+        </div>
+        <div class="drink-category reveal">
+          <div class="drink-cat-title">🌶️ Minuman Rempah</div>
+          <div class="drink-grid">
+            <div class="drink-item"><span class="drink-name">Wedang Jahe Sereh</span><span class="drink-price">Rp 18.000</span></div>
+            <div class="drink-item"><span class="drink-name">Bajigur Susu</span><span class="drink-price">Rp 20.000</span></div>
+            <div class="drink-item"><span class="drink-name">Bandrek Rempah</span><span class="drink-price">Rp 20.000</span></div>
+            <div class="drink-item"><span class="drink-name">Golden Milk Kunyit</span><span class="drink-price">Rp 22.000</span></div>
+            <div class="drink-item"><span class="drink-name">Sekoteng Kacang</span><span class="drink-price">Rp 20.000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BUSINESS PLAN -->
+<div class="business-section">
+  <div class="business-inner">
+    <div class="section-label">Perencanaan Usaha</div>
+    <h2 class="section-title">Business <em>Plan Dasar</em></h2>
+    <div class="ornament-line"><div class="ornament-center">✦</div></div>
+
+    <div class="business-grid">
+      <div class="biz-card reveal">
+        <div class="biz-title"><span>🏗️</span> Kebutuhan Tempat</div>
+        <ul class="biz-list">
+          <li><span>Luas Cafe</span><strong>60–100 m²</strong></li>
+          <li><span>Kapasitas Kursi</span><strong>40–60 orang</strong></li>
+          <li><span>Area Dapur</span><strong>15–20 m²</strong></li>
+          <li><span>Lokasi Ideal</span><strong>Jalan utama / mall / kota</strong></li>
+          <li><span>Spot Foto</span><strong>Min. 3 sudut</strong></li>
+        </ul>
+      </div>
+      <div class="biz-card reveal">
+        <div class="biz-title"><span>👥</span> Kebutuhan SDM</div>
+        <ul class="biz-list">
+          <li><span>Barista</span><strong>2 orang</strong></li>
+          <li><span>Koki Utama</span><strong>1–2 orang</strong></li>
+          <li><span>Helper Dapur</span><strong>1–2 orang</strong></li>
+          <li><span>Kasir / Admin</span><strong>1 orang</strong></li>
+          <li><span>Pramusaji</span><strong>2–3 orang</strong></li>
+        </ul>
+      </div>
+      <div class="biz-card reveal">
+        <div class="biz-title"><span>🍳</span> Peralatan Utama</div>
+        <ul class="biz-list">
+          <li><span>Mesin Espresso</span><strong>Semi-auto</strong></li>
+          <li><span>Grinder Kopi</span><strong>2 unit</strong></li>
+          <li><span>Kompor Industri</span><strong>6 tungku</strong></li>
+          <li><span>Oven & Mixer</span><strong>Untuk dessert</strong></li>
+          <li><span>Kulkas & Freezer</span><strong>2–3 unit</strong></li>
+          <li><span>POS System</span><strong>1 set</strong></li>
+        </ul>
+      </div>
+      <div class="biz-card reveal">
+        <div class="biz-title"><span>📣</span> Strategi Pemasaran</div>
+        <ul class="biz-list">
+          <li><span>Instagram / TikTok</span><strong>Konten harian</strong></li>
+          <li><span>Google Maps</span><strong>Review & foto</strong></li>
+          <li><span>GoFood / GrabFood</span><strong>Delivery online</strong></li>
+          <li><span>Promo Soft Opening</span><strong>Diskon 20–30%</strong></li>
+          <li><span>Loyalty Card</span><strong>Buy 10 free 1</strong></li>
+          <li><span>Kolaborasi Konten</span><strong>Food blogger lokal</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="modal-est reveal">
+      <div class="modal-title">💰 Estimasi Modal Awal</div>
+      <div class="modal-grid">
+        <div class="modal-item">
+          <div class="modal-item-label">Renovasi & Dekorasi Vintage</div>
+          <div class="modal-item-value">Rp Juta</div>
+        </div>
+        <div class="modal-item">
+          <div class="modal-item-label">Peralatan Dapur & Bar</div>
+          <div class="modal-item-value">Rp Juta</div>
+        </div>
+        <div class="modal-item">
+          <div class="modal-item-label">Modal Bahan Baku Awal</div>
+          <div class="modal-item-value">Rp Juta</div>
+        </div>
+        <div class="modal-item">
+          <div class="modal-item-label">Branding & Marketing</div>
+          <div class="modal-item-value">Rp Juta</div>
+        </div>
+        <div class="modal-item">
+          <div class="modal-item-label">Dana Cadangan 3 Bulan</div>
+          <div class="modal-item-value">Rp Juta</div>
+        </div>
+        <div class="modal-item">
+          <div class="modal-item-label" style="color:var(--gold-light); font-weight:bold">TOTAL ESTIMASI</div>
+          <div class="modal-item-value" style="color:white; font-size:1.6rem">Rp Juta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Kita & Co.</div>
+  <div class="footer-tagline">Where every sip tells a story — Dibangun dengan cinta, untuk semua yang mencintai rasa.</div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy">© 2026 Kita & Co. Café · Vintage Since Day One · Made with ❤️</div>
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
